@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Everything comes from this site; the page talks to no other server. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e8eef0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08191d" media="(prefers-color-scheme: dark)">
+  <title>Earnings</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6100588a5d">
+</head>
+<body>
+  <main id="gate" class="gate">
+    <h1>Earnings</h1>
+    <p id="gate-text" role="status">Opening…</p>
+    <form id="unlock" hidden>
+      <label class="field" for="pasted">Your private link</label>
+      <input id="pasted" type="text" placeholder="Paste it here" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit" class="button">Open my earnings</button>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <div class="controls">
+      <div id="periods" class="choices" role="group" aria-label="Period"></div>
+      <div id="cut" class="choices" role="group" aria-label="Amounts"></div>
+    </div>
+
+    <main>
+      <header class="hero">
+        <h1 id="title">Uber earnings</h1>
+        <p id="total" class="total"></p>
+        <div id="split" class="split" role="img"></div>
+        <div id="split-key" class="split-key"></div>
+        <dl id="facts" class="facts"></dl>
+        <p class="lead">Per day, trip and hour is trip pay without tips: Uber shows tips only per week.</p>
+      </header>
+
+      <section aria-labelledby="h-salaries">
+        <h2 id="h-salaries">Your salary, every five weeks</h2>
+        <p class="lead">Trips and tips of five weeks, Monday to Sunday. Tap a salary to see only its weeks on this page.</p>
+        <div class="key"><span class="k keep">You keep</span><span class="k cut">30% taken off</span></div>
+        <table id="salaries" class="bars"></table>
+      </section>
+
+      <section aria-labelledby="h-night">
+        <h2 id="h-night">Every trip, from noon to midnight</h2>
+        <p class="lead">One dot is one trip, and a bigger dot paid more. The dark part is after sunset in Munich. Tap a dot for its details.</p>
+        <div id="night" class="night" tabindex="0" role="group" aria-label="All trips by date and time of day. Use the left and right arrow keys to go through them."></div>
+      </section>
+
+      <section aria-labelledby="h-weeks">
+        <h2 id="h-weeks">Week by week</h2>
+        <p class="lead">Tap a week to see the days you worked, then a day to see its trips.</p>
+        <table id="weeks" class="bars"></table>
+      </section>
+
+      <section aria-labelledby="h-tips">
+        <h2 id="h-tips">Tips, week by week</h2>
+        <p class="lead">The percentage is what the tips added to the trip pay of that week.</p>
+        <div id="tips" class="rows"></div>
+      </section>
+
+      <section aria-labelledby="h-notable">
+        <h2 id="h-notable">What stands out</h2>
+        <ul id="notable" class="notable"></ul>
+      </section>
+
+      <section aria-labelledby="h-days">
+        <div class="head">
+          <h2 id="h-days">Day by day</h2>
+          <div id="day-mode" class="choices" role="group" aria-label="What the chart shows"></div>
+        </div>
+        <p class="lead">Trip pay without tips.</p>
+        <div id="days" class="chart" tabindex="0" role="group" aria-label="Pay per day. Use the left and right arrow keys to go through the days."></div>
+      </section>
+
+      <div class="pair">
+        <section aria-labelledby="h-weekday">
+          <h2 id="h-weekday">Average by weekday</h2>
+          <p class="lead">Per day worked, without tips.</p>
+          <div id="weekday" class="rows"></div>
+        </section>
+        <section aria-labelledby="h-hour">
+          <h2 id="h-hour">By hour of the day</h2>
+          <p class="lead">All pay from trips in that hour, without tips.</p>
+          <div id="hours" class="chart" tabindex="0" role="group" aria-label="Pay by hour of the day. Use the left and right arrow keys to go through the hours."></div>
+        </section>
+      </div>
+
+      <div class="pair">
+        <section aria-labelledby="h-batch">
+          <h2 id="h-batch">One order or several?</h2>
+          <p class="lead">Average pay for a whole trip, and for each order in it.</p>
+          <table id="batch" class="plain"></table>
+        </section>
+        <section aria-labelledby="h-places">
+          <h2 id="h-places">Where the money starts</h2>
+          <p class="lead">Top ten first pick-ups by trip pay without tips, with all branches of a chain together.</p>
+          <div id="places" class="rows"></div>
+        </section>
+      </div>
+
+      <section aria-labelledby="h-trips">
+        <h2 id="h-trips">Trip list</h2>
+        <div class="tools">
+          <label class="field">Find <input id="find" type="search" placeholder="Restaurant or street" enterkeyhint="search"></label>
+          <label class="field">Sort
+            <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest pay</option><option value="low">Lowest pay</option></select>
+          </label>
+          <button id="csv" type="button" class="button">Download as CSV</button>
+        </div>
+        <p id="found" class="lead" role="status" tabindex="-1"></p>
+        <table id="trips" class="plain trips"></table>
+        <button id="more" type="button" class="button" hidden></button>
+      </section>
+
+      <section aria-labelledby="h-method" class="method">
+        <h2 id="h-method">How this was counted</h2>
+        <ul id="method"></ul>
+      </section>
+    </main>
+    <div id="tip" class="tip" hidden></div>
+    <p id="spoken" class="sr" role="status"></p>
+  </div>
+
+  <script type="module" src="app.js?v=6100588a5d"></script>
+</body>
+</html>
